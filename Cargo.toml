@@ -1,0 +1,32 @@
+[package]
+name = "mission-control-example"
+description = "An example site built on Mission Control"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+publish = false
+
+[dependencies]
+# Mission Control, by git until it is released (plan, Task 14.1). Pinned to one revision of the
+# `dev` branch, so every build of the example uses the same Mission Control. All three crates come
+# from the same revision:
+# - `mission-control`, the library entry point: the app (`mission_control::rocket_with_options`);
+# - `mission-control-app`, the prebuilt binary's library: setup mode, the installer wizard, the
+#   restart into normal mode and the bundled themes;
+# - `mission-control-core`: the builders for code-defined post types and field groups, and the
+#   content functions the seeders call.
+mission-control = { git = "https://github.com/lajennylove/MissionControl", rev = "712f2c3dc5ae435495cfaa54e807bc330329cdeb" }
+mission-control-app = { git = "https://github.com/lajennylove/MissionControl", rev = "712f2c3dc5ae435495cfaa54e807bc330329cdeb" }
+mission-control-core = { git = "https://github.com/lajennylove/MissionControl", rev = "712f2c3dc5ae435495cfaa54e807bc330329cdeb" }
+# The admin panel (MIT): its command line (`ignite user create`, ...) and the user and role
+# functions the author seeder calls. The version Mission Control uses.
+ignite-panel = { version = "0.7.5", features = ["postgres", "sqlite"] }
+# The database (MIT). The version and drivers Mission Control uses, so its `Database` is ours.
+orbit-orm = { version = "0.4.0", default-features = false, features = ["derive", "mysql", "postgres", "sqlite"] }
+rocket = "0.5.2"
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# The seeded author's random password (MIT OR Apache-2.0). The version Mission Control uses.
+uuid = { version = "1", features = ["v4"] }
+
+[workspace]

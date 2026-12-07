@@ -7,3 +7,9 @@
 /public/build
 /public/hot
 /.claude/
+
+# What `cargo run` creates in this folder when the wizard installs here.
+/database.sqlite*
+/themes/
+/plugins/
+/uploads/
